@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@700&display=swap" rel="stylesheet" />
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #121212;
+      color: white;
+      font-family: "Poppins", sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ===== Header ===== */
+    header {
+      background-color: #000;
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+      font-weight: 600;
+      letter-spacing: 2px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 300;
+      font-size: 1rem;
+      transition: color 0.3s;
+    }
+
+    .navbar a:hover { color: #ff4c4c; }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      position: relative;
+      background: url("images/backgroundnightsky.png") center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 0 20px;
+      color: white;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.85));
+      z-index: 1;
+    }
+
+    .hero-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 30px;
+      width: 100%;
+      max-width: 1300px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1.2s ease-out;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .hero-image {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      object-fit: contain;
+      transition: all 0.3s ease;
+    }
+
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 600px;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .kanit-bold { font-family: "Kanit", sans-serif; font-weight: 700; }
+
+    .hero-text h2 {
+      font-size: 2.5rem;
+      font-weight: 600;
+      text-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+    }
+    .hero-text h3 {
+      font-size: 2rem;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    }
+    .hero-text h4 {
+      font-size: 1.6rem;
+      font-weight: 300;
+      color: #ffffff;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* ===== Section: Works ===== */
+    .works-section {
+      padding: 80px 0;
+      background-color: #181818;
+    }
+
+    .works-section h2 {
+      text-align: center;
+      color: #ff4c4c;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .works-section h2::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, #ff4c4c, #ff8080);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 3px;
+    }
+
+    .gallery-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 25px;
+      scroll-behavior: smooth;
+      padding: 20px;
+      padding-bottom: 25px;
+    }
+
+    .gallery-scroll::-webkit-scrollbar {
+      height: 6px;
+    }
+    .gallery-scroll::-webkit-scrollbar-track {
+      background: #111;
+    }
+    .gallery-scroll::-webkit-scrollbar-thumb {
+      background: #444;
+      border-radius: 3px;
+    }
+
+    .gallery-item {
+      flex: 0 0 auto;
+      width: 300px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 0 15px rgba(0,0,0,0.6);
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeInUp 1s ease forwards;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .gallery-item img:hover { transform: scale(1.05); }
+
+    .gallery-caption {
+      background: #111;
+      text-align: center;
+      padding: 12px;
+      color: #fff;
+      font-size: 0.95rem;
+    }
+
+    /* ==== Video Card Styling (Netflix-like) ==== */
+    .video-card {
+      background: radial-gradient(circle at top, #2b2b2b 0, #141414 60%, #0b0b0b 100%);
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .video-card:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 0 35px rgba(255, 76, 76, 0.45);
+      border-color: rgba(255,76,76,0.6);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 16px 16px 0 0;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 16px 16px 0 0;
+    }
+
+    /* ===== Video Thumbnail (ก่อนคลิก) ===== */
+    .video-thumb {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 16px 16px 0 0;
+      background: #000;
+    }
+
+    .video-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.7) 70%);
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 600;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .play-overlay::before {
+      content: "▶";
+      display: inline-block;
+      margin-right: 8px;
+      font-size: 1.4rem;
+    }
+
+    .video-card:hover .play-overlay {
+      opacity: 1;
+    }
+
+    /* ===== Video Tabs ===== */
+    .video-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 25px;
+      padding: 0 20px;
+    }
+
+    .tab-btn {
+      border-radius: 999px;
+      border: 1px solid #444;
+      background: #202020;
+      color: #f5f5f5;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 12px rgba(255,76,76,0.35);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, #ff4c4c, #ff8080);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(255,76,76,0.6);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ===== Lightbox ===== */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 85%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+    }
+    .lightbox.active { display: flex; }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .close-btn:hover { color: #ff4c4c; }
+
+    /* ===== About Me Section ===== */
+    .about-section {
+      background-color: #141414;
+      padding: 100px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+      text-align: left;
+    }
+
+    .about-image img {
+      width: 280px;
+      max-width: 100%;
+      border-radius: 24px;
+      border: none;
+      box-shadow: 0 0 30px rgba(0,0,0,0.7);
+      object-fit: cover;
+    }
+
+    .about-text {
+      max-width: 700px;
+      padding: 10px;
+    }
+
+    .about-text h2 {
+      font-size: 2.5rem;
+      color: #ff4c4c;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .about-text p {
+      line-height: 1.8;
+      color: #ddd;
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .download-btn {
+      background: linear-gradient(90deg, #ff4c4c, #ff7070);
+      color: #fff;
+      padding: 10px 26px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      box-shadow: 0 0 15px rgba(255,76,76,0.4);
+      transition: all 0.3s ease;
+      display: inline-block;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 20px rgba(255,76,76,0.6);
+    }
+
+    /* ===== Footer & Social ===== */
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      overflow-x: hidden;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      text-decoration: none;
+      font-size: 1rem;
+      opacity: 0.8;
+      transition: 0.3s ease;
+    }
+
+    .social-link img {
+      width: 24px;
+      height: 24px;
+    }
+
+    .social-link:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background-color: #000;
+      text-align: center;
+      padding: 30px;
+      font-size: 1rem;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .hero {
+        height: auto;
+        padding: 100px 20px;
+        flex-direction: column;
+      }
+
+      .hero-image {
+        max-width: 350px;
+        margin-bottom: 20px;
+      }
+
+      .hero-text h2 { font-size: 2rem; }
+      .hero-text h3 { font-size: 1.5rem; }
+      .hero-text h4 { font-size: 1.2rem; }
+
+      .about-section {
+        flex-direction: column;
+        text-align: center;
+        padding: 80px 30px;
+        gap: 30px;
+      }
+
+      .about-text {
+        max-width: 600px;
+        padding: 0 20px;
+        text-align: center;
+      }
+
+      .about-text h2 {
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header h1 { font-size: 2rem; }
+
+      .hero {
+        height: auto;
+        padding: 80px 15px;
+        flex-direction: column;
+      }
+
+      .hero-image {
+        max-width: 250px;
+        margin-bottom: 15px;
+      }
+
+      .hero-text h2 { font-size: 1.6rem; }
+      .hero-text h3 { font-size: 1.2rem; }
+      .hero-text h4 { font-size: 1rem; }
+
+      .about-section {
+        padding: 60px 20px;
+        text-align: center;
+      }
+
+      .about-image img {
+        width: 200px;
+      }
+
+      .about-text h2 { font-size: 1.8rem; }
+      .about-text p { font-size: 0.95rem; }
+      .download-btn { font-size: 0.9rem; padding: 10px 25px; }
+    }
+
+
+
+
+
+
+    /* ===== ADDED: Scroll Buttons for Graphic Design ===== */
+       #graphic {
+     position: relative;
+}
+
+.scroll-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 20px rgba(0,0,0,0.6);
+}
+
+.scroll-btn.left {
+  left: 15px;
+}
+
+.scroll-btn.right {
+  right: 15px;
+}
+
+.scroll-btn:hover {
+  background: rgba(255,76,76,0.85);
+  box-shadow: 0 0 25px rgba(255,76,76,0.8);
+  transform: translateY(-50%) scale(1.1);
+}
+
+@media (max-width: 768px) {
+  .scroll-btn {
+    display: none;
+  }
+}
+/* ===== END ADDED ===== */
+
+/* ===== ADDED: Graphic Design categories ===== */
+#graphic .video-tabs { margin-bottom: 10px; }
+
+
+/* ===== FIX: Font for About Me (Thai text) ===== */
+.about-text {
+  font-family: "Kanit", sans-serif;
+}
+
+/* ===== FIX: About Me text must never behave like a link ===== */
+.about-text p,
+.about-text p * {
+  text-decoration: none !important;
+  color: inherit !important;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* แต่อนุญาตให้ปุ่ม Download คลิกได้ */
+.about-text .download-btn {
+  pointer-events: auto;
+}
+
+
+    /* ===== ADDED: Scroll area (ปุ่มเลื่อนซ้าย-ขวา ใช้ร่วมกันทั้ง Graphic และ Video) ===== */
+    .scroll-area { position: relative; }
+
+    /* ===== ADDED: Journey (ภาพการทำงาน 2 ปี) ===== */
+    .works-section.journey-section {
+      position: relative;
+      overflow: hidden;
+      padding: 90px 20px 100px;
+      background: #121212;
+    }
+
+    .journey-ambient {
+      position: absolute;
+      inset: -80px;
+      background-size: cover;
+      background-position: center;
+      filter: blur(70px) saturate(1.4) brightness(0.45);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      z-index: 0;
+    }
+
+    .journey-section > *:not(.journey-ambient) { position: relative; z-index: 1; }
+
+    .journey-sub {
+      text-align: center;
+      color: #bbb;
+      margin: -10px 0 40px;
+      font-family: "Kanit", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .journey-section .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .journey-section .reveal.in { opacity: 1; transform: none; }
+
+    .journey-stage-wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      perspective: 1400px;
+    }
+
+    .journey-stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #000;
+      cursor: zoom-in;
+      outline: none;
+      box-shadow: 0 25px 90px rgba(255, 76, 76, 0.28), 0 0 0 1px rgba(255,255,255,0.08);
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .journey-slide {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+      background: linear-gradient(135deg, #2b2b2b, #0b0b0b);
+    }
+    .journey-slide.active { opacity: 1; z-index: 1; }
+
+    .journey-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1);
+      transition: transform 9s linear;
+    }
+    .journey-slide.active img { transform: scale(1.12); }
+    .journey-slide:nth-child(even).active img { transform: scale(1.12) translate(-1.5%, -1%); }
+
+    .journey-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 80px 36px 34px;
+      background: linear-gradient(to top, rgba(0,0,0,0.88), rgba(0,0,0,0));
+      text-align: left;
+    }
+    .journey-caption > * {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .journey-slide.active .journey-caption > * {
+      opacity: 1;
+      transform: none;
+      transition-delay: 0.5s;
+    }
+    .journey-slide.active .journey-title { transition-delay: 0.65s; }
+
+    .journey-tag {
+      display: inline-block;
+      background: linear-gradient(90deg, #ff4c4c, #ff8080);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .journey-title {
+      font-family: "Kanit", sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.1rem, 2.4vw, 1.9rem);
+      text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+    }
+
+    .journey-glare {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,0.2), transparent 45%);
+    }
+    .journey-stage:hover .journey-glare { opacity: 1; }
+
+    .journey-counter {
+      position: absolute;
+      top: 18px; right: 18px;
+      z-index: 3;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+    }
+
+    .journey-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 1.6rem;
+      cursor: pointer;
+      opacity: 0;
+      transition: all 0.25s ease;
+    }
+    .journey-nav.prev { left: 16px; }
+    .journey-nav.next { right: 16px; }
+    .journey-stage:hover .journey-nav,
+    .journey-stage:focus-within .journey-nav { opacity: 1; }
+    .journey-nav:hover {
+      background: rgba(255,76,76,0.9);
+      box-shadow: 0 0 25px rgba(255,76,76,0.8);
+      transform: translateY(-50%) scale(1.1);
+    }
+
+    .journey-progress {
+      position: absolute;
+      left: 0; bottom: 0;
+      height: 4px;
+      width: 100%;
+      z-index: 3;
+      transform-origin: left;
+      background: linear-gradient(90deg, #ff4c4c, #ff8080);
+      animation: journeyProgress 6s linear forwards;
+    }
+    @keyframes journeyProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .journey-stage.paused .journey-progress,
+    .journey-stage:hover .journey-progress { animation-play-state: paused; }
+
+    .journey-thumbs {
+      position: relative;
+      display: flex;
+      gap: 12px;
+      max-width: 1100px;
+      margin: 24px auto 0;
+      padding: 10px 4px;
+      overflow-x: auto;
+    }
+    .journey-thumbs::-webkit-scrollbar { height: 6px; }
+    .journey-thumbs::-webkit-scrollbar-track { background: #111; }
+    .journey-thumbs::-webkit-scrollbar-thumb { background: #444; border-radius: 3px; }
+    .journey-thumbs .journey-thumb:first-child { margin-left: auto; }
+    .journey-thumbs .journey-thumb:last-child { margin-right: auto; }
+
+    .journey-thumb {
+      flex: 0 0 auto;
+      width: 120px;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      padding: 0;
+      background: #222;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: all 0.3s ease;
+    }
+    .journey-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .journey-thumb:hover { opacity: 0.85; }
+    .journey-thumb.active {
+      opacity: 1;
+      border-color: #ff4c4c;
+      transform: scale(1.06);
+      box-shadow: 0 0 18px rgba(255,76,76,0.6);
+    }
+
+    @media (max-width: 600px) {
+      .journey-caption { padding: 50px 18px 20px; }
+      .journey-nav { width: 40px; height: 40px; font-size: 1.2rem; opacity: 1; }
+      .journey-thumb { width: 84px; }
+      .journey-stage { border-radius: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .journey-slide img { transition: none; transform: none !important; }
+      .journey-section .reveal { transition: none; opacity: 1; transform: none; }
+    }
+    /* ===== END ADDED ===== */
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>My Portfolio</h1>
+    <nav class="navbar">
+      <a href="#home">Home</a>
+      <a href="#graphic">Graphic Design</a>
+      <a href="#video">Video Editing</a>
+      <a href="#about">About</a>
+      <a href="#journey">My Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <img id="hero-image" src="images/fruity001.png" alt="fruity001" class="hero-image" />
+      <div class="hero-text">
+        <h2>Welcome to My Works</h2>
+        <h3 class="kanit-bold">ธีรพัฒน์ ศรีมาชัย (ฟรุ๊ตตี้)</h3>
+        <h4>Thiraphat Srimachai</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Graphic -->
+  <section id="graphic" class="works-section">
+    <h2>🎨 Graphic Design</h2>
+
+
+    <!-- Graphic Tabs -->
+    <div class="video-tabs">
+      <button class="tab-btn active" data-tab="g-cover">งานปกคลิป</button>
+      <button class="tab-btn" data-tab="g-sign">งานออกแบบป้าย</button>
+      <button class="tab-btn" data-tab="g-poster">โปสเตอร์หนัง</button>
+      <button class="tab-btn" data-tab="g-other">งานอื่น ๆ</button>
+    </div>
+
+    <div class="scroll-area">
+      <button class="scroll-btn left" aria-label="Scroll Left">&#10094;</button>
+      <button class="scroll-btn right" aria-label="Scroll Right">&#10095;</button>
+
+    <!-- งานปกคลิป (แก้ชื่อไฟล์รูป + caption ให้ตรงกับงานจริง / copy บล็อก gallery-item ไปเพิ่มได้เลย) -->
+    <div class="tab-panel active gfx-cover" data-tab="g-cover">
+      <div class="gallery-scroll">
+        <div class="gallery-item"><img src="images/graphic/cover-01.jpg" alt="Clip Cover 01" /><div class="gallery-caption">ปกคลิป 01</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-02.jpg" alt="Clip Cover 02" /><div class="gallery-caption">ปกคลิป 02</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-03.jpg" alt="Clip Cover 03" /><div class="gallery-caption">ปกคลิป 03</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-04.jpg" alt="Clip Cover 04" /><div class="gallery-caption">ปกคลิป 04</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-05.jpg" alt="Clip Cover 05" /><div class="gallery-caption">ปกคลิป 05</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-06.jpg" alt="Clip Cover 06" /><div class="gallery-caption">ปกคลิป 06</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-07.jpg" alt="Clip Cover 07" /><div class="gallery-caption">ปกคลิป 07</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-08.jpg" alt="Clip Cover 08" /><div class="gallery-caption">ปกคลิป 08</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-09.jpg" alt="Clip Cover 09" /><div class="gallery-caption">ปกคลิป 09</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-10.jpg" alt="Clip Cover 10" /><div class="gallery-caption">ปกคลิป 03</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-11.jpg" alt="Clip Cover 11" /><div class="gallery-caption">ปกคลิป 03</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-12.jpg" alt="Clip Cover 12" /><div class="gallery-caption">ปกคลิป 03</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-13.jpg" alt="Clip Cover 13" /><div class="gallery-caption">ปกคลิป 13</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-14.jpg" alt="Clip Cover 14" /><div class="gallery-caption">ปกคลิป 14</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-15.jpg" alt="Clip Cover 15" /><div class="gallery-caption">ปกคลิป 15</div></div>
+        <div class="gallery-item"><img src="images/graphic/cover-16.jpg" alt="Clip Cover 16" /><div class="gallery-caption">ปกคลิป 16</div></div>
+
+      </div>
+    </div>
+
+    <!-- งานออกแบบป้าย -->
+    <div class="tab-panel gfx-sign" data-tab="g-sign">
+      <div class="gallery-scroll">
+        <div class="gallery-item"><img src="images/graphic/sign-01.jpg" alt="Signage 01" /><div class="gallery-caption">ป้ายโฆษณารวงมณี</div></div>
+      </div>
+    </div>
+
+    <!-- โปสเตอร์หนัง -->
+    <div class="tab-panel gfx-poster" data-tab="g-poster">
+      <div class="gallery-scroll">
+        <div class="gallery-item"><img src="images/graphic/poster-01.jpg" alt="Movie Poster 01" /><div class="gallery-caption">โปสเตอร์หนัง 01</div></div>
+        <div class="gallery-item"><img src="images/graphic/poster-02.jpg" alt="Movie Poster 02" /><div class="gallery-caption">โปสเตอร์หนัง 02</div></div>
+        <div class="gallery-item"><img src="images/graphic/poster-03.jpg" alt="Movie Poster 03" /><div class="gallery-caption">โปสเตอร์หนัง 03</div></div>
+        <div class="gallery-item"><img src="images/graphic/poster-04.jpg" alt="Movie Poster 04" /><div class="gallery-caption">โปสเตอร์หนัง 04</div></div>
+        <div class="gallery-item"><img src="images/graphic/poster-05.jpg" alt="Movie Poster 05" /><div class="gallery-caption">โปสเตอร์หนัง 05</div></div>
+        <div class="gallery-item"><img src="images/graphic/poster-06.jpg" alt="Movie Poster 06" /><div class="gallery-caption">โปสเตอร์หนัง 06</div></div>
+        <div class="gallery-item"><img src="images/graphic/poster-07.jpg" alt="Movie Poster 07" /><div class="gallery-caption">โปสเตอร์หนัง 07</div></div>
+        <div class="gallery-item"><img src="images/graphic/poster-08.jpg" alt="Movie Poster 08" /><div class="gallery-caption">โปสเตอร์หนัง 08</div></div>
+
+      </div>
+    </div>
+
+    <!-- งานอื่น ๆ (งานเดิมของคุณ) -->
+    <div class="tab-panel" data-tab="g-other">
+      <div class="gallery-scroll">
+        <div class="gallery-item"><img src="images/work1.jpg" alt="Poster" /><div class="gallery-caption">Infographic ที่เที่ยวหนองคาย</div></div>
+        <div class="gallery-item"><img src="images/work2.jpg" alt="Logo" /><div class="gallery-caption">ปกหนังสือ 3D Blender</div></div>
+        <div class="gallery-item"><img src="images/work3.jpg" alt="Product" /><div class="gallery-caption">Bannerโฆษณารับวาดรูป</div></div>
+        <div class="gallery-item"><img src="images/work4.jpg" alt="Social" /><div class="gallery-caption">ป้ายแจกรูปในงานวิ่ง</div></div>
+        <div class="gallery-item"><img src="images/work5.jpg" alt="Social" /><div class="gallery-caption">ป้ายแจกรูปในงานวิ่ง</div></div>
+        <div class="gallery-item"><img src="images/work6.jpg" alt="Social" /><div class="gallery-caption">ป้ายอัพเดตสถานการณ์</div></div>
+        <div class="gallery-item"><img src="images/work7.jpg" alt="Social" /><div class="gallery-caption">ป้ายอัพเดตสถานการณ์</div></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="close-btn" id="closeBtn">&times;</span>
+    <img src="" alt="full view" id="lightbox-img" />
+  </div>
+
+  <!-- Video Section with Tabs -->
+  <section id="video" class="works-section">
+    <h2>🎬 Video Editing</h2>
+
+    <!-- Tabs -->
+    <div class="video-tabs">
+      <button class="tab-btn active" data-tab="VTR">VTR organization</button>
+      <button class="tab-btn" data-tab="learning">Learning Media</button>
+      <button class="tab-btn" data-tab="csr">CSR, Corporate Social Responsibility</button>
+      <button class="tab-btn" data-tab="interview">Interview & Conversation</button>
+      <button class="tab-btn" data-tab="docu">Documentary</button>
+      <button class="tab-btn" data-tab="travel">Travel and Tourism</button>
+      <button class="tab-btn" data-tab="cgfx">CG FX</button>
+      <button class="tab-btn" data-tab="motion">Motion Graphics</button>
+    </div>
+
+    <div class="scroll-area">
+      <button class="scroll-btn left" aria-label="Scroll Left">&#10094;</button>
+      <button class="scroll-btn right" aria-label="Scroll Right">&#10095;</button>
+
+    <div class="tab-panel active" data-tab="VTR">
+     <div class="gallery-scroll">
+        <a href="https://youtu.be/6EsM3I-2TtI?si=knqpoQPkrNon9iCU" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/VTR MUN.jpg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">VTR มั่นสกลการเกษตร</div>
+        </a>
+        
+        <a href="https://youtu.be/4TF1euT5n9E?si=sK-xOQHajJw_IFzs" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/VTR GECC 2569.jpg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">ศูนย์ราชการสะดวก GECC 2569 สำนักงานที่ดินจังหวัดสกลนคร สาขาวานรนิวาส</div>
+        </a>
+
+        <a href="https://drive.google.com/file/d/1z4Hw8rTv_3C8H80NcWr2SXK79ekjHdif/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/VTR RUNGMANEE.jpeg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">พามาดู!โรงงานผลิตสารปรับปรุงดินรวงมณี </div>
+        </a>
+
+        <a href="https://web.facebook.com/share/v/18zpbcbJJg/" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/VTR HOPAVAT.jpeg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">หอประวัติมหาวิทยาลัยอุบลราชธานี</div>
+        </a>
+
+        <a href="https://web.facebook.com/share/v/1cj7WQxD2T/" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/VTR ISP.jpg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">MINI VTR บริษัท อีสานปาล์ม จำกัด</div>
+        </a>
+      </div>
+    </div>
+
+
+    <div class="tab-panel" data-tab="learning">
+      <div class="gallery-scroll">
+        <a href="https://youtu.be/937L5Y9a42I" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/RealFlim.jpg" alt="Learning Media 01" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">คิดบทไม่ออกทำยังไงดี RealFlim งานสื่อการเรียนการสอน</div>
+        </a>
+
+        <a href="https://youtu.be/5AJ_QaaQfYo" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/JSTOR.jpg" alt="Learning Media 02" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">อย่าท้อเจสตอร์มี JSTOR Collections 12</div>
+        </a> 
+
+        <a href="https://web.facebook.com/share/v/1ECvwgVtQ2/" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/LINE OA BOROM.jpeg" alt="Learning Media 02" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">กฐินแห่งสัทธา...รวมพลังคนอีสานปาล์ม</div>
+        </a> 
+
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab="csr">
+      <div class="gallery-scroll">
+
+        <a href="https://web.facebook.com/share/v/1JfT98wvPb/" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/DOC NONGNUNGKEM.jpeg" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">บ่าวโหน่ง หนังเค็ม ผู้ไม่เคยยอมแพ้</div>
+        </a> 
+
+        <a href="https://youtu.be/iqTOzswzLno" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/CSR Nong Iphone.jpg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">ในชีวิตยังไม่เคยกิน KFC สานความฝันให้ "น้องไอโฟน" วันเด็กที่ผ่านมา</div>
+        </a> 
+
+                <a href="https://web.facebook.com/share/v/16ygCALkia/" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/CSR Mung Kud.jpg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">อีสานปาล์มซับน้ำตาชาวสวนมังคุดในเหตุการณ์ความไม่สงบของชายแดนไทย-กัมพูมชา</div>
+        </a> 
+
+        <a href="https://web.facebook.com/share/v/1BxgrUDHZh/" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/CSR Kathin1.jpg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">กฐินแห่งสัทธา...รวมพลังคนอีสานปาล์ม</div>
+        </a> 
+
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab="interview">
+      <div class="gallery-scroll">
+
+
+        <a href="https://youtu.be/QivJNfbxc8c?si=p5RjEf_vGrt-jNB6" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/CONVER REVIWECODNUNG.jpg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">รีวิวโคตรหนัง สัมภาษณ์ความรู้สึกหลังดูหนัง Avatar: The Way Of Water</div>
+        </a> 
+
+        <a href="https://youtu.be/x8S22riyfJk" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/DOUC NUGPAINAMAI.jpg" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">นักพายหน้าใหม่ รุ่นเยาว์ แต่ใจเก๋า แข่งเรืออากาศอำนวย</div>
+        </a> 
+
+
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab="docu">
+      <div class="gallery-scroll">
+
+        <a href="https://web.facebook.com/share/v/1dAMjJhYmw/" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/DOC KUDNAKAM.jpeg"/>
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">ศูนย์ศิลปาชีพบ้านกุดนาขาม</div>
+        </a> 
+
+
+
+        <a href="https://youtu.be/RLWQYRxF4Hs" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/DOUC PAYAWANON.jpg" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">“ดินแดนแห่งหนุมาน” 164 ปี เมืองวานรนิวาส อยากให้ใครหลายคนลองมาที่นี่สักครั้ง</div>
+        </a> 
+
+        <a href="https://youtu.be/AeXKyE2gIi4" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/DOUC PAYASRISUTTANAKARAT.jpg" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">ร้อยเรียงศรัทธา สู่สายน้ำแห่งพญานาค หนึ่งปีมีหนึ่งครั้ง พิธีบวงสรวงพญาศรีสัตตนาคราช</div>
+        </a> 
+
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab="travel">
+      <div class="gallery-scroll">
+
+
+        <a href="https://www.youtube.com/watch?v=9qS22eGKD8g&t=143s" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+          <img src="images/TRAVEL DRCHUANG1.jpg" alt="Travel & Tourism" />
+            <div class="play-overlay">Play</div>
+           </div>
+          <div class="gallery-caption">พาทัวร์ Elbphilharmonie รีวิวแลนด์มาร์กสำคัญในฮัมบวร์ค พาชมสิ่งที่น่าสนใจ</div>
+        </a>
+
+        <a href="https://youtu.be/a7Fd_fnWdYA?si=WPgkL6MKopCtjW5k" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+          <img src="images/TRAVEL DRCHUANG2.jpg" alt="Travel & Tourism" />
+            <div class="play-overlay">Play</div>
+           </div>
+          <div class="gallery-caption">พาเที่ยวเมือง Kiel รีวิวเมืองท่าของเยอรมนีติดทะเลบอลติก</div>
+        </a>
+
+        <a href="https://youtu.be/a7Fd_fnWdYA?si=WPgkL6MKopCtjW5k" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+          <img src="images/TRAVEL DRCHUANG3.jpg" alt="Travel & Tourism" />
+            <div class="play-overlay">Play</div>
+           </div>
+          <div class="gallery-caption">สัมผัสมนตร์เสน่ห์ของฮัมบวร์ค พาเที่ยวเมือง พาขึ้นเรือ ชมความสวยงาม</div>
+        </a>
+
+
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab="cgfx">
+      <div class="gallery-scroll">
+
+
+        <a href="https://youtu.be/1E_28qoF3EQ?si=AT0GKN3pq7IBARLD" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+          <img src="images/CG Camera Tracking1.jpg" alt="cgfx" />
+            <div class="play-overlay">Play</div>
+           </div>
+          <div class="gallery-caption">Camera Tracking by Thiraphat</div>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=hqEUJsAoI4Q" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+          <img src="images/CG green screen Sci fi and Action Movies.jpeg" alt="cgfx" />
+            <div class="play-overlay">Play</div>
+           </div>
+          <div class="gallery-caption">Edit CG green screen Sci fi and Action Movies</div>
+        </a>
+
+
+
+      </div>
+    </div>
+
+    <div class="tab-panel" data-tab="motion">
+      <div class="gallery-scroll">
+
+
+        <a href="https://www.youtube.com/watch?v=y-qsYAwEbcU" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/thumb2.jpg" alt="Motion Graphics" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">เมื่อคนเดินป่าเจอแบบนี้จะเอาชีวิตรอดยังไง</div>
+        </a>
+
+        <a href="https://drive.google.com/file/d/193VgIrYoR4nDS-1e6o7HKc7-k_XsYvNt/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/MOTION SORACELLE.jpeg" alt="Motion Graphics" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">โซลาร์ภาคประชาชน Solar Rooftop</div>
+        </a>        
+
+        <a href="https://youtu.be/6pzMmzah1ac?si=mKjWKv_WWArsMzFy" target="_blank" rel="noopener noreferrer" class="gallery-item video-card">
+          <div class="video-thumb">
+            <img src="images/Festival Project.jpg" alt="Motion Graphics" />
+            <div class="play-overlay">Play</div>
+          </div>
+          <div class="gallery-caption">สาดเอ๊ย สาดมา : Festival Project [Official Lyric MV]</div>
+        </a>     
+
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="about-section">
+    <div class="about-image">
+      <img src="images/fruity0333.jpg" alt="Profile" />
+    </div>
+    <div class="about-text">
+      <h2>About Me</h2>
+      <p>สวัสดีครับ ผม <strong>ธีรพัฒน์ ศรีมาชัย (ฟรุ๊ตตี้)</strong> มีประสบการณ์ 2 ปี เกี่ยวกับการตัดต่อวิดีโอ จบด้านเทคโนโลยีสารสนเทศ สร้างเนื้อหาได้หลากหลายรูปแบบ เช่น บันเทิง สารคดี และสื่อองค์กร สามารถใช้ AI เพื่อพัฒนาคุณภาพงานให้ตรงกับกลุ่มเป้าหมายที่ต้องการสื่อสารได้</p>
+      <a href="files/Thiraphat_Resume.pdf" download class="download-btn">📄 Download Resume</a>
+    </div>
+  </section>
+
+  <!-- Journey: ภาพการทำงาน 2 ปี -->
+  <section id="journey" class="works-section journey-section">
+    <div class="journey-ambient"></div>
+    <h2>📸 2 Years of Work</h2>
+    <p class="journey-sub reveal">ภาพบรรยากาศการทำงานตลอด 2 ปีที่ผ่านมา</p>
+
+    <div class="journey-stage-wrap reveal">
+      <!-- เพิ่ม/ลดภาพ: copy บล็อก <figure class="journey-slide"> ... </figure> ได้เลย (ภาพ 16:9 แนะนำ 1920x1080 px) -->
+      <div class="journey-stage paused" tabindex="0" aria-label="แกลเลอรีภาพการทำงาน">
+        <div class="journey-slides">
+          <figure class="journey-slide">
+            <img src="images/journey/work-01.jpg" alt="ชื่อกิจกรรม / โปรเจกต์ 01" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="journey-slide">
+            <img src="images/journey/work-02.jpg" alt="ชื่อกิจกรรม / โปรเจกต์ 02" loading="lazy" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="journey-slide">
+            <img src="images/journey/work-03.jpg" alt="ชื่อกิจกรรม / โปรเจกต์ 03" loading="lazy" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="journey-slide">
+            <img src="images/journey/work-04.jpg" alt="ชื่อกิจกรรม / โปรเจกต์ 04" loading="lazy" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="journey-slide">
+            <img src="images/journey/work-05.jpg" alt="ชื่อกิจกรรม / โปรเจกต์ 05" loading="lazy" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="journey-slide">
+            <img src="images/journey/work-06.jpg" alt="ชื่อกิจกรรม / โปรเจกต์ 06" loading="lazy" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="journey-slide">
+            <img src="images/journey/work-07.jpg" alt="ชื่อกิจกรรม / โปรเจกต์ 07" loading="lazy" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="journey-slide">
+            <img src="images/journey/work-08.jpg" alt="ชื่อกิจกรรม / โปรเจกต์ 08" loading="lazy" onerror="this.style.display='none'" />
+          </figure>
+          <figure class="journey-slide">
+            <img src="images/journey/work-09.jpg" alt="ชื่อกิจกรรม / โปรเจกต์ 09" loading="lazy" onerror="this.style.display='none'" />
+          </figure>
+        </div>
+        <div class="journey-glare"></div>
+        <div class="journey-counter">01 / 06</div>
+        <button class="journey-nav prev" aria-label="ภาพก่อนหน้า">&#10094;</button>
+        <button class="journey-nav next" aria-label="ภาพถัดไป">&#10095;</button>
+        <div class="journey-progress"></div>
+      </div>
+    </div>
+
+    <div class="journey-thumbs reveal"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Thiraphat. All Rights Reserved.</p>
+
+    <div class="social">
+      <a href="https://web.facebook.com/mr.thiraphat.srimachai/?locale=th_TH" target="_blank" class="social-link">
+        <img src="icons/facebook.png" alt="Facebook" />
+        <span>Facebook</span>
+      </a>
+
+      <a href="https://www.linkedin.com/in/thiraphatsrimachai/" target="_blank" class="social-link">
+        <img src="icons/linkedin.png" alt="LinkedIn" />
+        <span>LinkedIn</span>
+      </a>
+
+      <a href="https://line.me/ti/p/Y0eImeYPTe" target="_blank" class="social-link">
+        <img src="icons/line.png" alt="LINE" />
+        <span>LINE</span>
+      </a>
+
+      <a href="https://www.youtube.com/@bfgstudiosb.f.g6846" target="_blank" class="social-link">
+        <img src="icons/youtube.png" alt="YouTube" />
+        <span>YouTube</span>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // Hero hover effect
+    const heroImage = document.getElementById("hero-image");
+    heroImage.addEventListener("mouseenter", () => heroImage.src = "images/fruity002.png");
+    heroImage.addEventListener("mouseleave", () => heroImage.src = "images/fruity001.png");
+
+    // Lightbox popup (เฉพาะรูปในโซน Graphic เท่านั้น)
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const closeBtn = document.getElementById("closeBtn");
+    const galleryImages = document.querySelectorAll("#graphic .gallery-item img");
+
+    galleryImages.forEach(img => {
+      img.addEventListener("click", () => {
+        lightbox.classList.add("active");
+        lightboxImg.src = img.src;
+      });
+    });
+
+    closeBtn.addEventListener("click", () => lightbox.classList.remove("active"));
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) lightbox.classList.remove("active");
+    });
+
+    // Tabs logic (แยกการทำงานของแต่ละ section: #graphic และ #video)
+    function initTabs(sectionSelector) {
+      const section = document.querySelector(sectionSelector);
+      const buttons = section.querySelectorAll(".tab-btn");
+      const panels = section.querySelectorAll(".tab-panel");
+
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.tab;
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          panels.forEach(panel => {
+            panel.classList.toggle("active", panel.dataset.tab === target);
+          });
+        });
+      });
+    }
+    initTabs("#graphic");
+    initTabs("#video");
+
+    // Video click: thumbnail -> iframe autoplay
+    const videoCards = document.querySelectorAll(".video-card");
+
+    videoCards.forEach(card => {
+      card.addEventListener("click", () => {
+        const videoId = card.dataset.videoId;
+        if (!videoId) return;
+
+        const thumb = card.querySelector(".video-thumb");
+        if (!thumb) return;
+
+        const wrapper = document.createElement("div");
+        wrapper.classList.add("video-wrapper");
+
+        wrapper.appendChild(iframe);
+        thumb.replaceWith(wrapper);
+      }, { once: true }); // เล่นครั้งแรกแล้วไม่ต้องเปลี่ยนซ้ำ
+    });
+
+
+    // ===== ADDED: ปุ่มเลื่อนซ้าย-ขวา (ใช้ได้ทั้ง Graphic และ Video) =====
+    function initScrollButtons(sectionSelector) {
+      const section = document.querySelector(sectionSelector);
+      const leftBtn = section.querySelector(".scroll-btn.left");
+      const rightBtn = section.querySelector(".scroll-btn.right");
+      const scrollActive = (amount) => {
+        const box = section.querySelector(".tab-panel.active .gallery-scroll");
+        if (box) box.scrollBy({ left: amount, behavior: "smooth" });
+      };
+      leftBtn.addEventListener("click", () => scrollActive(-350));
+      rightBtn.addEventListener("click", () => scrollActive(350));
+    }
+    initScrollButtons("#graphic");
+    initScrollButtons("#video");
+    // ===== END ADDED =====
+
+    // ===== ADDED: Journey slider (ภาพการทำงาน 2 ปี) =====
+    (function initJourney() {
+      const section = document.getElementById("journey");
+      if (!section) return;
+
+      const stage = section.querySelector(".journey-stage");
+      const slides = Array.from(stage.querySelectorAll(".journey-slide"));
+      const thumbsBox = section.querySelector(".journey-thumbs");
+      const progress = stage.querySelector(".journey-progress");
+      const counter = stage.querySelector(".journey-counter");
+      const ambient = section.querySelector(".journey-ambient");
+      const pad = n => String(n).padStart(2, "0");
+      let current = 0;
+
+      // สร้างรูปเล็ก (thumbnail) จากรูปใน slide อัตโนมัติ
+      const thumbs = slides.map((slide, i) => {
+        const img = slide.querySelector("img");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "journey-thumb";
+        btn.setAttribute("aria-label", "ดูภาพที่ " + (i + 1));
+        const t = document.createElement("img");
+        t.src = img.getAttribute("src");
+        t.alt = "";
+        t.loading = "lazy";
+        t.onerror = () => { t.style.display = "none"; };
+        btn.appendChild(t);
+        btn.addEventListener("click", () => go(i));
+        thumbsBox.appendChild(btn);
+        return btn;
+      });
+
+      function go(i) {
+        current = (i + slides.length) % slides.length;
+        slides.forEach((s, idx) => s.classList.toggle("active", idx === current));
+        thumbs.forEach((t, idx) => t.classList.toggle("active", idx === current));
+        counter.textContent = pad(current + 1) + " / " + pad(slides.length);
+
+        const th = thumbs[current];
+        thumbsBox.scrollTo({ left: th.offsetLeft - thumbsBox.clientWidth / 2 + th.offsetWidth / 2, behavior: "smooth" });
+
+        const src = slides[current].querySelector("img").getAttribute("src");
+        ambient.style.opacity = 0;
+        setTimeout(() => {
+          ambient.style.backgroundImage = 'url("' + src + '")';
+          ambient.style.opacity = 1;
+        }, 350);
+
+        // เริ่มแถบเวลาใหม่ (จบแถบ = เลื่อนไปภาพถัดไปอัตโนมัติ)
+        progress.style.animation = "none";
+        void progress.offsetWidth;
+        progress.style.animation = "";
+      }
+
+      progress.addEventListener("animationend", () => go(current + 1));
+      stage.querySelector(".journey-nav.prev").addEventListener("click", e => { e.stopPropagation(); go(current - 1); });
+      stage.querySelector(".journey-nav.next").addEventListener("click", e => { e.stopPropagation(); go(current + 1); });
+
+      // คีย์บอร์ด ← →
+      stage.addEventListener("keydown", e => {
+        if (e.key === "ArrowLeft") go(current - 1);
+        if (e.key === "ArrowRight") go(current + 1);
+      });
+
+      // ปัดนิ้วบนมือถือ
+      let startX = 0;
+      stage.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+      stage.addEventListener("touchend", e => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 50) go(current + (dx < 0 ? 1 : -1));
+      });
+
+      // คลิกภาพ = เปิดดูภาพเต็ม (ใช้ lightbox เดิม)
+      stage.addEventListener("click", e => {
+        if (e.target.closest("button")) return;
+        const img = slides[current].querySelector("img");
+        if (!img || img.style.display === "none") return;
+        document.getElementById("lightbox-img").src = img.src;
+        document.getElementById("lightbox").classList.add("active");
+      });
+
+      // เอฟเฟกต์เอียง 3D + แสงสะท้อนตามเมาส์ (เฉพาะเดสก์ท็อป)
+      const canHover = window.matchMedia("(hover: hover)").matches;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (canHover && !reduceMotion) {
+        stage.addEventListener("mousemove", e => {
+          const r = stage.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width;
+          const y = (e.clientY - r.top) / r.height;
+          stage.style.transform = "rotateX(" + ((y - 0.5) * -6) + "deg) rotateY(" + ((x - 0.5) * 8) + "deg)";
+          stage.style.setProperty("--gx", (x * 100) + "%");
+          stage.style.setProperty("--gy", (y * 100) + "%");
+        });
+        stage.addEventListener("mouseleave", () => { stage.style.transform = "rotateX(0) rotateY(0)"; });
+      }
+
+      // เลื่อนมาถึงแล้วค่อยเล่น + ค่อย ๆ ปรากฏ
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            section.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+          }
+          if (entry.target === section) stage.classList.toggle("paused", !entry.isIntersecting);
+        });
+      }, { threshold: 0.25 });
+      io.observe(section);
+
+      go(0);
+    })();
+    // ===== END ADDED =====
+
+  </script>
+
+</body>
+</html>
